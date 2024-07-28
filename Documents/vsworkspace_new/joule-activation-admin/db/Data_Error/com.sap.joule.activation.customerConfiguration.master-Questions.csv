@@ -1,0 +1,4 @@
+questId,type,title,content
+1,radio,IAS ,Do you have separate IAS tenant
+2,radio,BTP,Do you have cloud Identity Service
+3,input,S/4HANA,What is the version of the HANA

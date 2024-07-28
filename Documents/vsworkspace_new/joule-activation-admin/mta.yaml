@@ -1,0 +1,70 @@
+_schema-version: '3.1'
+ID: joule-activation-admin
+version: 1.0.0
+description: "A simple CAP project."
+modules:
+  - name: joule-activation-admin-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: joule-activation-admin-db
+      - name: joule-activation-admin-uaa
+  - name: joule-activation-admin-db-deployer
+    type: hdb
+    path: gen/db 
+    parameters:
+      buildpack: nodejs_buildpack
+      disk-quota: 1024M
+      memory: 256M
+    build-parameters:
+      ignore:
+        - default-*.json
+        - .env
+        - "*node_modules*"
+        - package-lock.json      
+    requires:
+      - name: joule-activation-admin-db
+      - name: joule-activation-admin-uaa
+
+
+resources:
+  - name: joule-activation-admin-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: joule-activation-admin-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      xsuaa-app: joule-activation-admin-uaa-${org}-${space}
+      config:
+        xsappname: ${xsuaa-app}
+        tenant-mode: shared
+    properties:
+      XSAPPNAME: ${xsuaa-app}
+    requires:
+      - name: srv-api
+
+
+
+parameters:
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install --production
+        - npx -p @sap/cds-dk cds build --production

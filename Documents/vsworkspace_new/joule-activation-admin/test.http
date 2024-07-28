@@ -1,0 +1,148 @@
+@server = http://localhost:4004
+@auth = Authorization: Basic alice:
+
+
+### RequestService.Requests
+GET {{server}}/odata/v4/request/Requests
+Content-Type: application/json
+{{auth}}
+
+
+### RequestService.Requests
+POST {{server}}/odata/v4/request/Requests
+Content-Type: application/json
+{{auth}}
+
+{
+  "ID": "16435246-fc47-4105-8ccd-74d0529264b4",
+  "contact": [
+    {
+      "ID": "25004565-d95a-42a3-a79c-ea089c4deca5",
+      "type": {
+        "code": "BUS"
+      },
+      "firstName": "firstName-25004565",
+      "lastName": "lastName-25004565",
+      "email": "email-25004565"
+    },
+    {
+      "ID": "25004566-52d7-4941-930a-3d2d14ddcff7",
+      "type": {
+        "code": "SLA"
+      },
+      "firstName": "firstName-25004566",
+      "lastName": "lastName-25004566",
+      "email": "email-25004566"
+    }
+  ],
+  "customer_name": "customer_name-1643524",
+  "crmid": "id-1643524",
+  "opportunityID": "tyID-1643524",
+  "req_name": "req_name-1643524",
+  "req_email": "req_email-1643524",
+  "region": "on-1643524",
+  "service_contract": "ct-1643524",
+  "rise": true,
+  "package": "package-1643524",
+  "version": "3524",
+  "status": "atus-1643524",
+  "scope_option": "scope_option-1643524",
+  "responses": [
+    {
+      "ID": "21333741-8683-4612-bb79-95a8464ddc95",
+      "question": {},
+      "answer": "answer-21333741"
+    },
+    {
+      "ID": "21333742-91d5-4e9d-ae34-2dbb09e9216a",
+      "question": {},
+      "answer": "answer-21333742"
+    }
+  ]
+}
+
+
+### RequestService.Requests
+PATCH {{server}}/odata/v4/request/Requests(ID=31ebaa86-d592-40ad-99e8-956d1d813696)
+Content-Type: application/json
+{{auth}}
+
+{
+  "ID": "31ebaa86-d592-40ad-99e8-956d1d813696",
+  
+  "responses": [
+    {
+      "ID": "21333741-8683-4612-bb79-95a8464ddc96",
+      "question": {},
+      "answer": "answer-21333741"
+    },
+    {
+      "ID": "21333742-91d5-4e9d-ae34-2dbb09e92167",
+      "question": {
+        "ID": "67ae23d4-71b8-4a06-a0c3-2695577d2d81"
+      },
+
+      "answer": "answer-21333742"
+    },
+    {
+      "question": {},
+      "answer": "sample answer"
+    }
+  ]
+}
+
+
+### RequestService.Requests
+DELETE {{server}}/odata/v4/request/Requests/16435246-fc47-41
+Content-Type: application/json
+{{auth}}
+
+
+### test actions
+
+POST {{server}}/odata/v4/request/Requests(ID=b6409607-ea18-42bf-8c1d-0117f6c2d94c,IsActiveEntity=true)/RequestService.updateResponse
+Content-Type: application/json
+{{auth}}
+
+{
+	"ID" : "b6409607-ea18-42bf-8c1d-0117f6c2d94c",
+    "questions" :  [
+{
+"createdAt": "2024-07-15T05:58:05.690Z",
+"createdBy": "anonymous",
+"modifiedAt": "2024-07-15T05:58:05.690Z",
+"modifiedBy": "anonymous",
+"ID": "0e2cec19-af84-4f56-b638-d2513e72e908",
+"selectedIndex" : "0",
+"questId": "3",
+"type": "input",
+"title": "S/4HANA",
+"content": "What is the version of the HANA"
+},
+{
+"createdAt": "2024-07-15T05:58:05.690Z",
+"createdBy": "anonymous",
+"modifiedAt": "2024-07-15T05:58:05.690Z",
+"modifiedBy": "anonymous",
+"ID": "e84697ec-0579-4dd0-9286-fd6629fc33e6",
+"selectedIndex" : "0",
+"questId": "1",
+"type": "radio",
+"title": "IAS",
+"content": "Do you have separate IAS tenant"
+},
+{
+"createdAt": "2024-07-15T05:58:05.690Z",
+"createdBy": "anonymous",
+"modifiedAt": "2024-07-15T05:58:05.690Z",
+"modifiedBy": "anonymous",
+"ID": "f48866fc-c4db-46d8-8b97-2067664f237f",
+"selectedIndex" : "0",
+"questId": "2",
+"type": "radio",
+"title": "BTP",
+"content": "Do you have cloud Identity Service"
+}
+]
+
+}

@@ -1,0 +1,47 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+   
+>
+
+    <VBox id="idVBox">
+        <List  items="{localmodel>/}">
+            <CustomListItem>
+         
+			<FlexBox
+				height="100px"
+				alignItems="Start"
+			>    
+                <Text text="{localmodel>content}" >
+					<layoutData>
+						<FlexItemData growFactor="1" />
+					</layoutData>
+                </Text>
+                <RadioButtonGroup  columns="2"  selectedIndex="{localmodel>selectedIndex}"  visible="{= %{localmodel>type} === 'radio'}"  >
+                <RadioButton  text="Yes"  />
+			    <RadioButton  text="No"  />
+                <layoutData>
+						<FlexItemData growFactor="1" />
+					</layoutData>
+                </RadioButtonGroup>
+
+                 <TextArea value="{localmodel>answer}" visible="{= %{localmodel>type} === 'input'}"  width="100%">
+
+                   <layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+
+                 </TextArea>
+
+			</FlexBox>
+             
+            </CustomListItem>
+        </List>
+    </VBox>
+
+
+
+
+
+
+</c:FragmentDefinition>
