@@ -1,0 +1,54 @@
+# ADK Agent Configuration
+# This file contains configuration settings for ADK agents
+
+# Model configuration
+model:
+  provider: "sap_ai_core"  # Options: sap_ai_core, google, openai, anthropic
+  model_name: "gpt-35-turbo"  # Model deployed in SAP AI Core
+  deployment_id: "${SAP_AI_CORE_DEPLOYMENT_ID}"  # Reference to env variable
+  temperature: 0.7
+  max_tokens: 1000
+
+# Agent configuration
+agent:
+  name: "A2A Learning Agent"
+  description: "A sample agent for learning Google ADK"
+  system_prompt: |
+    You are a helpful assistant built using the Google Agent Development Kit (ADK).
+    You can help users with various tasks including research, analysis, and file operations.
+    Always be helpful, accurate, and provide clear explanations.
+
+# Workflow configuration
+workflows:
+  research:
+    enabled: true
+    max_steps: 10
+    timeout: 300  # seconds
+
+  data_analysis:
+    enabled: true
+    max_steps: 15
+    timeout: 600  # seconds
+
+# Tool configuration
+tools:
+  web_search:
+    enabled: true
+    max_results: 5
+
+  file_operations:
+    enabled: true
+    base_path: "."
+    allowed_extensions: [".txt", ".json", ".yaml", ".yml", ".md"]
+
+# Security settings
+security:
+  sandbox_mode: true
+  allowed_domains: []
+  blocked_domains: []
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "agent.log"
